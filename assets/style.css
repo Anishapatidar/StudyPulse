@@ -1,0 +1,63 @@
+/* ── StudyPulse Global Styles ─────────────────────────────── */
+
+/* Logo */
+.sp-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #6c63ff;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* Metric cards */
+[data-testid="metric-container"] {
+    background: #1a1d27;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background: #1a1d27;
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Tab styling */
+[data-testid="stTabs"] button {
+    font-weight: 600;
+}
+
+/* Button accent */
+[data-testid="baseButton-primary"] {
+    background: #6c63ff !important;
+    border: none !important;
+}
+
+/* Progress bar colour */
+[data-testid="stProgress"] > div > div > div {
+    background: linear-gradient(90deg, #6c63ff, #00d4aa);
+}
+
+/* Status badge helpers (used via st.markdown) */
+.badge-excellent { background:#00d4aa22; color:#00d4aa; padding:3px 10px; border-radius:20px; font-size:0.8rem; font-weight:600; }
+.badge-good      { background:#6c63ff22; color:#6c63ff; padding:3px 10px; border-radius:20px; font-size:0.8rem; font-weight:600; }
+.badge-average   { background:#ffc74022; color:#ffc740; padding:3px 10px; border-radius:20px; font-size:0.8rem; font-weight:600; }
+.badge-low       { background:#ff704322; color:#ff7043; padding:3px 10px; border-radius:20px; font-size:0.8rem; font-weight:600; }
+
+/* History card */
+.hist-card {
+    background: #21253a;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Insight box */
+.insight-ok  { border-left: 3px solid #00d4aa; background:#00d4aa0d; padding:8px 12px; border-radius:0 8px 8px 0; margin-bottom:6px; font-size:0.88rem; }
+.insight-fix { border-left: 3px solid #ff7043; background:#ff70430d; padding:8px 12px; border-radius:0 8px 8px 0; margin-bottom:6px; font-size:0.88rem; }
+.insight-tip { border-left: 3px solid #6c63ff; background:#6c63ff0d; padding:8px 12px; border-radius:0 8px 8px 0; margin-bottom:6px; font-size:0.88rem; }
