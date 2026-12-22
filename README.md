@@ -1,72 +1,42 @@
-# 📚 StudyPulse — AI Student Performance Predictor
+# 📚 StudyPulse
 
-A Streamlit web app that collects daily student data, predicts performance using Claude AI, and shows date-wise analytics.
-
-## 📁 Folder Structure
-
-```
-studypulse/
-├── app.py                  ← Main entry point (run this)
-├── requirements.txt        ← Python dependencies
-├── .streamlit/
-│   └── config.toml         ← Dark theme config
-├── assets/
-│   └── style.css           ← Custom CSS styles
-├── utils/
-│   ├── __init__.py
-│   ├── auth.py             ← Login / Register / Logout logic
-│   ├── storage.py          ← Read/write users.json
-│   └── ai_engine.py        ← Claude AI prediction call
-├── pages/
-│   ├── __init__.py
-│   ├── home.py             ← Home dashboard
-│   ├── predict.py          ← Prediction form + AI results
-│   ├── analytics.py        ← Charts (trend, bar, radar)
-│   └── profile.py          ← Student profile + full history
-└── data/
-    └── users.json          ← Auto-created on first register
-```
-
-## 🚀 Setup & Run
-
-### 1. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Set your Anthropic API key (optional but recommended)
-```bash
-# Windows
-set ANTHROPIC_API_KEY=your_key_here
-
-# Mac / Linux
-export ANTHROPIC_API_KEY=your_key_here
-```
-> Without a key, the app uses a built-in rule-based engine as fallback — it still works!
-
-### 3. Run the app
-```bash
-streamlit run app.py
-```
-
-### 4. Open in browser
-Streamlit will print a local URL, usually: `http://localhost:8501`
+A Streamlit web app that helps students track their study habits, predict their performance category and see their progress over time.
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 🔐 Auth | Register, Login, Logout with hashed passwords |
-| 🏠 Home | Welcome screen, KPIs, recent session history |
-| 🔮 Predict | Sliders for 5 subjects + study/sleep input → AI analysis |
-| 📊 Analytics | Daily trend line, subject bar chart, radar chart |
-| 👤 Profile | Student info, best score, full session log with expandable details |
-| 💾 Storage | All data saved locally in `data/users.json` |
-| 🌙 Dark theme | Configured via `.streamlit/config.toml` |
+- **AI Predict:** enter subject scores, study hours and sleep hours to get study insights and suggestions from Claude. Without an API key, built-in rules are used instead.
+- **ML Grade Predictor:** a Random Forest model (300 trees) predicts one of four categories: Excellent, Good, Average or Needs Improvement.
+- **Goal Tracker:** set and follow academic targets.
+- **Analytics:** score trend, subject analysis, radar and focus charts.
+- **Peer Comparison:** anonymous percentile ranking among registered users.
+- **Weekly Report** and **student profile** with session history.
 
-## 🔑 Getting an Anthropic API Key
+## 🛠️ Tech Stack
 
-1. Go to [console.anthropic.com](https://console.anthropic.com)
-2. Sign up / log in
-3. Navigate to **API Keys** and create one
-4. Set it as the environment variable above
+Python · Streamlit · scikit-learn · pandas · NumPy · Plotly · Anthropic Claude API
+
+## 🚀 Run Locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To enable Claude insights, set the `ANTHROPIC_API_KEY` environment variable before running the app.
+
+## 📁 Project Structure
+
+```
+StudyPulse/
+├── app.py              # Main application
+├── requirements.txt    # Dependencies
+├── assets/             # Styling
+├── data/               # Trained model (user data is created at runtime)
+├── ml/                 # Model training and prediction modules
+└── utils/              # Login, storage and AI helper modules
+```
+
+## ⚠️ Limitations
+
+- The model is trained on **synthetic (generated) data**, so its accuracy doesn't show how well it would predict real students' results.
+- User data is stored in a local JSON file, which suits a demo but not production use.
